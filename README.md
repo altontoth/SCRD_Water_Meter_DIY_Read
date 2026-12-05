@@ -117,13 +117,25 @@ Use the included batch file:
 
 ```bat
 @echo off
+setlocal
 
-set METER_ID=12345678
+:prompt
+set "METER_ID="
+set /p "METER_ID=Enter meter ID to scan for: "
+
+if not defined METER_ID goto prompt
+
+echo.
+echo Scanning for meter %METER_ID%...
+echo Press Ctrl+C to stop scanning.
+echo.
 
 rtl_433 -f 915000000 -R 228 -F json | findstr /C:"%METER_ID%"
+
+endlocal
 ```
 
-Replace the meter ID with your own. This example displays matching JSON lines in the console; it does not create a CSV. See `examples/read_my_meter.bat`.
+This script will ask you for your meter ID before starting the scanner. This example displays matching JSON lines in the console; it does not create a CSV. See `examples/read_my_meter.bat`.
 
 ## Understanding Neptune R900 Broadcasts
 
